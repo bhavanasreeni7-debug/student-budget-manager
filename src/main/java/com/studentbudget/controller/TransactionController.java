@@ -2,6 +2,8 @@ package com.studentbudget.controller;
 
 import com.studentbudget.Transaction;
 import com.studentbudget.service.TransactionService;
+
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,23 +19,28 @@ public class TransactionController {
         this.service = service;
     }
 
-    // Add income or expense
     @PostMapping
     public Transaction addTransaction(
-            @RequestBody Transaction transaction) {
-        return service.addTransaction(transaction);
+            @RequestBody Transaction transaction,
+            Authentication authentication) {
+
+        return service.addTransaction(
+                transaction, authentication.getName());
     }
 
-    // View transaction history
     @GetMapping
-    public List<Transaction> getAllTransactions() {
-        return service.getAllTransactions();
+    public List<Transaction> getAllTransactions(
+            Authentication authentication) {
+
+        return service.getAllTransactions(authentication.getName());
     }
 
-    // Delete transaction
     @DeleteMapping("/{id}")
-    public String deleteTransaction(@PathVariable Long id) {
-        service.deleteTransaction(id);
+    public String deleteTransaction(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        service.deleteTransaction(id, authentication.getName());
         return "Transaction deleted successfully";
     }
 }
