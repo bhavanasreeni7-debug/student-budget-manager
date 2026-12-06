@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Budget Manager | Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #243b53;
+        }
+
+        header {
+            background: #243b53;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        header button,
+        .primary-button {
+            background: #4c7cf3;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+        }
+
+        .welcome p {
+            color: #627d98;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .summary-card,
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .summary-card {
+            border-left: 5px solid #4c7cf3;
+        }
+
+        .summary-card h3 {
+            color: #627d98;
+        }
+
+        .summary-card p {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #f5f8ff;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #627d98;
+            line-height: 1.5;
+        }
+
+        .transaction-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .transaction-form input,
+        .transaction-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd6e0;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .transaction-form button {
+            grid-column: 1 / -1;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        th {
+            background: #f5f8ff;
+        }
+
+        .delete-button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .income-text {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .expense-text {
+            color: #d94b45;
+            font-weight: bold;
+        }
+
+        #statusMessage {
+            margin-top: 15px;
+            color: #315fd0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #627d98;
+        }
+
+        @media (max-width: 700px) {
+            .summary-cards,
+            .feature-grid,
+            .transaction-form {
+                grid-template-columns: 1fr;
+            }
+
+            .transaction-form button {
+                grid-column: auto;
+            }
+
+            header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Student Budget Manager</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>
+            Manage your money, track your expenses
+            and build better financial habits.
+        </p>
+    </section>
+
+    <!-- Budget Summary -->
+
+    <section class="summary-cards">
+
+        <div class="summary-card">
+            <h3>Total Income</h3>
+            <p id="totalIncome">₹0.00</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Expenses</h3>
+            <p id="totalExpense">₹0.00</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Remaining Balance</h3>
+            <p id="balance">₹0.00</p>
+        </div>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="section">
+
+        <h2>Our Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Income Tracking</h3>
+                <p>Keep track of your income.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Expense Tracking</h3>
+                <p>Monitor your daily spending.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Budget Planning</h3>
+                <p>Plan your budget and manage your savings.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Analytics</h3>
+                <p>Understand your spending habits.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Add Transaction -->
+
+    <section class="section">
+
+        <h2>Add Transaction</h2>
+
+        <form id="transactionForm" class="transaction-form">
+
+            <select id="type" required>
+                <option value="">Select Transaction Type</option>
+                <option value="INCOME">Income</option>
+                <option value="EXPENSE">Expense</option>
+            </select>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter Amount (₹)"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <input
+                type="text"
+                id="category"
+                placeholder="Enter Category"
+                required
+            >
+
+            <input
+                type="date"
+                id="date"
+                required
+            >
+
+            <input
+                type="text"
+                id="description"
+                placeholder="Enter Description"
+            >
+
+            <button type="submit" class="primary-button">
+                Add Transaction
+            </button>
+
+        </form>
+
+        <p id="statusMessage" role="status"></p>
+
+    </section>
+
+    <!-- Transaction History -->
+
+    <section class="section">
+
+        <h2>Transaction History</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList">
+                    <tr>
+                        <td colspan="6">Loading transactions...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>
+        © 2026 Student Budget Manager |
+        Manage Money Wisely
+    </p>
+</footer>
+
+<script>
+
+    const transactionForm =
+        document.getElementById("transactionForm");
+
+    const transactionList =
+        document.getElementById("transactionList");
+
+    const statusMessage =
+        document.getElementById("statusMessage");
+
+    // Set today's date
+
+    function setTodayDate() {
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().slice(0, 10);
+
+        document.getElementById("date").value = localDate;
+    }
+
+    setTodayDate();
+
+    // Display messages
+
+    function showMessage(message) {
+        statusMessage.textContent = message;
+    }
+
+    // Get CSRF token
+
+    async function getCsrfToken() {
+
+        const response = await fetch("/api/csrf", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Could not obtain security token. Please log in again."
+            );
+        }
+
+        const data = await response.json();
+
+        return data.token;
+    }
+
+    // Load budget summary
+
+    async function loadSummary() {
+
+        try {
+
+            const response =
+                await fetch("/api/budget/summary");
+
+            if (!response.ok) {
+                throw new Error("Unable to load budget summary.");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("totalIncome").textContent =
+                "₹" + Number(data.totalIncome || 0).toFixed(2);
+
+            document.getElementById("totalExpense").textContent =
+                "₹" + Number(data.totalExpense || 0).toFixed(2);
+
+            document.getElementById("balance").textContent =
+                "₹" + Number(data.balance || 0).toFixed(2);
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+        }
+    }
+
+    // Load transaction history
+
+    async function loadTransactions() {
+
+        try {
+
+            const response =
+                await fetch("/api/transactions");
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to load transaction history."
+                );
+            }
+
+            const transactions = await response.json();
+
+            transactionList.replaceChildren();
+
+            if (transactions.length === 0) {
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 6;
+                cell.textContent = "No transactions added yet.";
+
+                row.appendChild(cell);
+                transactionList.appendChild(row);
+
+                return;
+            }
+
+            transactions.forEach(transaction => {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    transaction.date || "",
+                    transaction.type || "",
+                    transaction.category || "",
+                    transaction.description || "",
+                    "₹" + Number(transaction.amount || 0).toFixed(2)
+                ];
+
+                values.forEach((value, index) => {
+
+                    const cell = document.createElement("td");
+
+                    cell.textContent = value;
+
+                    if (index === 1) {
+
+                        cell.className =
+                            transaction.type === "INCOME"
+                                ? "income-text"
+                                : "expense-text";
+
+                    }
+
+                    row.appendChild(cell);
+
+                });
+
+                const actionCell = document.createElement("td");
+
+                const deleteButton =
+                    document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete-button";
+
+                deleteButton.addEventListener("click", () => {
+                    deleteTransaction(transaction.id);
+                });
+
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+
+                transactionList.appendChild(row);
+
+            });
+
+        } catch (error) {
+
+            transactionList.replaceChildren();
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 6;
+            cell.textContent = error.message;
+
+            row.appendChild(cell);
+            transactionList.appendChild(row);
+
+        }
+    }
+
+    // Refresh dashboard
+
+    async function refreshDashboard() {
+
+        await loadSummary();
+        await loadTransactions();
+
+    }
+
+    // Add transaction
+
+    transactionForm.addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const transaction = {
+
+                type: document.getElementById("type").value,
+
+                amount: Number(
+                    document.getElementById("amount").value
+                ),
+
+                category: document.getElementById("category")
+                    .value.trim(),
+
+                date: document.getElementById("date").value,
+
+                description: document.getElementById("description")
+                    .value.trim()
+
+            };
+
+            if (
+                !transaction.type ||
+                transaction.amount <= 0 ||
+                !transaction.category ||
+                !transaction.date
+            ) {
+
+                showMessage(
+                    "Please enter valid transaction details."
+                );
+
+                return;
+            }
+
+            try {
+
+                const csrfToken = await getCsrfToken();
+
+                const response = await fetch("/api/transactions", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-XSRF-TOKEN": csrfToken
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify(transaction)
+
+                });
+
+                if (!response.ok) {
+
+                    const errorText = await response.text();
+
+                    throw new Error(
+                        errorText || "Could not add transaction."
+                    );
+
+                }
+
+                transactionForm.reset();
+
+                setTodayDate();
+
+                showMessage(
+                    "Transaction added successfully!"
+                );
+
+                await refreshDashboard();
+
+            } catch (error) {
+
+                showMessage(error.message);
+
+            }
+
+        }
+    );
+
+    // Delete transaction
+
+    async function deleteTransaction(id) {
+
+        if (
+            !confirm(
+                "Are you sure you want to delete this transaction?"
+            )
+        ) {
+            return;
+        }
+
+        try {
+
+            const csrfToken = await getCsrfToken();
+
+            const response = await fetch(
+                "/api/transactions/" + id,
+                {
+
+                    method: "DELETE",
+
+                    headers: {
+                        "X-XSRF-TOKEN": csrfToken
+                    },
+
+                    credentials: "same-origin"
+
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Could not delete transaction."
+                );
+
+            }
+
+            showMessage(
+                "Transaction deleted successfully!"
+            );
+
+            await refreshDashboard();
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+        }
+
+    }
+
+    // Logout
+
+    async function logout() {
+
+        try {
+
+            const csrfToken = await getCsrfToken();
+
+            const response = await fetch("/logout", {
+
+                method: "POST",
+
+                headers: {
+                    "X-XSRF-TOKEN": csrfToken
+                },
+
+                credentials: "same-origin"
+
+            });
+
+            if (response.ok || response.redirected) {
+
+                window.location.href = "/";
+
+            } else {
+
+                showMessage("Logout failed. Please try again.");
+
+            }
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+        }
+
+    }
+
+    // Load dashboard information when page opens
+
+    refreshDashboard();
+
+</script>
+
+</body>
+</html>
