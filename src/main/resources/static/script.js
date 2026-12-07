@@ -203,8 +203,8 @@ async function registerUser() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                fullName: document.getElementById("fullName").value,
-                email: document.getElementById("email").value,
+                fullName: document.getElementById("fullName").value.trim(),
+                email: document.getElementById("email").value.trim(),
                 password: document.getElementById("password").value
             })
         });
@@ -246,7 +246,7 @@ async function loginUser() {
                 "X-CSRF-TOKEN": token
             },
             body: JSON.stringify({
-                email: document.getElementById("email").value,
+                email: document.getElementById("email").value.trim(),
                 password: document.getElementById("password").value
             })
         });
