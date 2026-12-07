@@ -6,13 +6,20 @@ import com.studentbudget.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration
 public class SecurityConfig {
@@ -35,28 +42,40 @@ public class SecurityConfig {
     }
 
     @Bean
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration)
+            throws Exception {
+        return configuration.getAuthenticationManager();
+    }
+
+    @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             AuthenticationProvider authenticationProvider)
             throws Exception {
 
+        CsrfTokenRepository csrfRepository =
+                new HttpSessionCsrfTokenRepository();
+
         http
             .authenticationProvider(authenticationProvider)
 
             .csrf(csrf -> csrf
-                .csrfTokenRepository(
-                    CookieCsrfTokenRepository.withHttpOnlyFalse()
+                .csrfTokenRepository(csrfRepository)
+                .csrfTokenRequestHandler(
+                    new CsrfTokenRequestAttributeHandler()
                 )
                 .ignoringRequestMatchers(
-                    "/api/users/register",
-                    "/api/users/login"
+                    "/api/users/register"
                 )
             )
 
             .authorizeHttpRequests(auth -> auth
+
                 .requestMatchers(
-                    "/", "/index.html", "/style.css",
-                    "/script.js", "/favicon.ico", "/images/**"
+                    "/", "/index.html",
+                    "/style.css", "/script.js",
+                    "/favicon.ico", "/images/**"
                 ).permitAll()
 
                 .requestMatchers(
@@ -65,31 +84,12 @@ public class SecurityConfig {
                     "/api/users/login"
                 ).permitAll()
 
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/users/csrf"
+                ).permitAll()
+
                 .anyRequest().authenticated()
-            )
-
-            .formLogin(form -> form
-                .loginPage("/")
-                .loginProcessingUrl("/api/users/login")
-                .usernameParameter("email")
-
-                .successHandler((request, response, authentication) -> {
-                    response.setStatus(200);
-                    response.setContentType("application/json");
-                    response.getWriter().write(
-                        "{\"message\":\"Login successful\"}"
-                    );
-                })
-
-                .failureHandler((request, response, exception) -> {
-                    response.setStatus(401);
-                    response.setContentType("application/json");
-                    response.getWriter().write(
-                        "{\"message\":\"Invalid email or password\"}"
-                    );
-                })
-
-                .permitAll()
             );
 
         return http.build();

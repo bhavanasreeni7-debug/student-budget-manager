@@ -1,11 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Student Budget Manager | Dashboard</title>
 
     <style>
@@ -35,23 +33,11 @@
             margin: 0;
         }
 
-        header nav {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-        }
-
         button {
             cursor: pointer;
         }
 
-        header button,
-        .primary-button {
+        header button, .primary-button {
             background: #4c7cf3;
             color: white;
             border: none;
@@ -69,10 +55,6 @@
             margin-bottom: 30px;
         }
 
-        .welcome h1 {
-            font-size: 30px;
-        }
-
         .welcome p {
             color: #627d98;
         }
@@ -83,8 +65,7 @@
             gap: 20px;
         }
 
-        .summary-card,
-        .section {
+        .summary-card, .section {
             background: white;
             padding: 25px;
             border-radius: 14px;
@@ -104,34 +85,16 @@
             font-weight: bold;
         }
 
+        .income {
+            color: #16834a;
+        }
+
+        .expense {
+            color: #d94b45;
+        }
+
         .section {
             margin-top: 25px;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-top: 20px;
-        }
-
-        .feature-card {
-            background: #f5f8ff;
-            padding: 22px;
-            border-radius: 12px;
-        }
-
-        .feature-icon {
-            font-size: 32px;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 8px;
-        }
-
-        .feature-card p {
-            color: #627d98;
-            line-height: 1.5;
         }
 
         .transaction-form {
@@ -205,7 +168,6 @@
 
         @media (max-width: 700px) {
             .summary-cards,
-            .feature-grid,
             .transaction-form {
                 grid-template-columns: 1fr;
             }
@@ -225,35 +187,27 @@
 
 <header>
     <h2>Student Budget Manager</h2>
-
-    <nav>
-        <a href="/">Home</a>
-        <button onclick="logout()">Logout</button>
-    </nav>
+    <button onclick="logoutUser()">Logout</button>
 </header>
 
 <main class="dashboard">
 
     <section class="welcome">
         <h1>Welcome to Your Dashboard!</h1>
-        <p>
-            Manage your money, track your expenses
-            and build better financial habits.
-        </p>
+        <p>Welcome, <strong id="userEmail">Student</strong>!</p>
+        <p>Manage your money, track your expenses and build better financial habits.</p>
     </section>
-
-    <!-- Budget Summary -->
 
     <section class="summary-cards">
 
         <div class="summary-card">
             <h3>Total Income</h3>
-            <p id="totalIncome">₹0.00</p>
+            <p class="income" id="totalIncome">₹0.00</p>
         </div>
 
         <div class="summary-card">
             <h3>Total Expenses</h3>
-            <p id="totalExpense">₹0.00</p>
+            <p class="expense" id="totalExpenses">₹0.00</p>
         </div>
 
         <div class="summary-card">
@@ -263,46 +217,7 @@
 
     </section>
 
-    <!-- Features -->
-
     <section class="section">
-
-        <h2>Our Features</h2>
-
-        <div class="feature-grid">
-
-            <div class="feature-card">
-                <div class="feature-icon">💰</div>
-                <h3>Income Tracking</h3>
-                <p>Keep track of your income.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">💳</div>
-                <h3>Expense Tracking</h3>
-                <p>Monitor your daily spending.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Budget Planning</h3>
-                <p>Plan your budget and manage your savings.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📈</div>
-                <h3>Analytics</h3>
-                <p>Understand your spending habits.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Add Transaction -->
-
-    <section class="section">
-
         <h2>Add Transaction</h2>
 
         <form id="transactionForm" class="transaction-form">
@@ -313,33 +228,17 @@
                 <option value="EXPENSE">Expense</option>
             </select>
 
-            <input
-                type="number"
-                id="amount"
-                placeholder="Enter Amount (₹)"
-                min="0.01"
-                step="0.01"
-                required
-            >
+            <input type="number" id="amount"
+                   placeholder="Enter Amount (₹)"
+                   min="0.01" step="0.01" required>
 
-            <input
-                type="text"
-                id="category"
-                placeholder="Enter Category"
-                required
-            >
+            <input type="text" id="category"
+                   placeholder="Enter Category" required>
 
-            <input
-                type="date"
-                id="date"
-                required
-            >
+            <input type="date" id="date" required>
 
-            <input
-                type="text"
-                id="description"
-                placeholder="Enter Description"
-            >
+            <input type="text" id="description"
+                   placeholder="Enter Description">
 
             <button type="submit" class="primary-button">
                 Add Transaction
@@ -348,19 +247,13 @@
         </form>
 
         <p id="statusMessage" role="status"></p>
-
     </section>
 
-    <!-- Transaction History -->
-
     <section class="section">
-
         <h2>Transaction History</h2>
 
         <div class="table-wrapper">
-
             <table>
-
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -377,123 +270,77 @@
                         <td colspan="6">Loading transactions...</td>
                     </tr>
                 </tbody>
-
             </table>
-
         </div>
-
     </section>
 
 </main>
 
 <footer>
-    <p>
-        © 2026 Student Budget Manager |
-        Manage Money Wisely
-    </p>
+    <p>© 2026 Student Budget Manager | Manage Money Wisely</p>
 </footer>
 
+<script src="script.js"></script>
+
 <script>
+    const transactionAPI = "/api/transactions";
 
-    const transactionForm =
-        document.getElementById("transactionForm");
+    const form = document.getElementById("transactionForm");
+    const list = document.getElementById("transactionList");
+    const message = document.getElementById("statusMessage");
 
-    const transactionList =
-        document.getElementById("transactionList");
+    document.getElementById("userEmail").textContent =
+        sessionStorage.getItem("loggedInEmail") || "Student";
 
-    const statusMessage =
-        document.getElementById("statusMessage");
-
-    // Set today's date
+    function formatMoney(amount) {
+        return "₹" + Number(amount || 0).toFixed(2);
+    }
 
     function setTodayDate() {
         const today = new Date();
         const localDate = new Date(
             today.getTime() - today.getTimezoneOffset() * 60000
-        ).toISOString().slice(0, 10);
+        ).toISOString().split("T")[0];
 
         document.getElementById("date").value = localDate;
     }
 
-    setTodayDate();
-
-    // Display messages
-
-    function showMessage(message) {
-        statusMessage.textContent = message;
-    }
-
-    // Get CSRF token
-
-    async function getCsrfToken() {
-
-        const response = await fetch("/api/csrf", {
+    async function getToken() {
+        const response = await fetch("/api/users/csrf", {
             credentials: "same-origin"
         });
 
         if (!response.ok) {
-            throw new Error(
-                "Could not obtain security token. Please log in again."
-            );
+            throw new Error("Unable to get security token. Please log in again.");
         }
 
         const data = await response.json();
-
         return data.token;
     }
 
-    // Load budget summary
-
-    async function loadSummary() {
-
+    async function loadTransactions() {
         try {
+            const response = await fetch(transactionAPI, {
+                credentials: "same-origin"
+            });
 
-            const response =
-                await fetch("/api/budget/summary");
-
-            if (!response.ok) {
-                throw new Error("Unable to load budget summary.");
+            if (response.status === 401 || response.status === 403) {
+                window.location.href = "/";
+                return;
             }
 
-            const data = await response.json();
-
-            document.getElementById("totalIncome").textContent =
-                "₹" + Number(data.totalIncome || 0).toFixed(2);
-
-            document.getElementById("totalExpense").textContent =
-                "₹" + Number(data.totalExpense || 0).toFixed(2);
-
-            document.getElementById("balance").textContent =
-                "₹" + Number(data.balance || 0).toFixed(2);
-
-        } catch (error) {
-
-            showMessage(error.message);
-
-        }
-    }
-
-    // Load transaction history
-
-    async function loadTransactions() {
-
-        try {
-
-            const response =
-                await fetch("/api/transactions");
-
             if (!response.ok) {
-                throw new Error(
-                    "Unable to load transaction history."
-                );
+                throw new Error("Could not load transactions.");
             }
 
             const transactions = await response.json();
 
-            transactionList.replaceChildren();
+            let income = 0;
+            let expenses = 0;
+
+            list.replaceChildren();
 
             if (transactions.length === 0) {
-
                 const row = document.createElement("tr");
                 const cell = document.createElement("td");
 
@@ -501,12 +348,17 @@
                 cell.textContent = "No transactions added yet.";
 
                 row.appendChild(cell);
-                transactionList.appendChild(row);
-
-                return;
+                list.appendChild(row);
             }
 
             transactions.forEach(transaction => {
+                const amount = Number(transaction.amount);
+
+                if (transaction.type.toUpperCase() === "INCOME") {
+                    income += amount;
+                } else {
+                    expenses += amount;
+                }
 
                 const row = document.createElement("tr");
 
@@ -515,32 +367,25 @@
                     transaction.type || "",
                     transaction.category || "",
                     transaction.description || "",
-                    "₹" + Number(transaction.amount || 0).toFixed(2)
+                    formatMoney(amount)
                 ];
 
                 values.forEach((value, index) => {
-
                     const cell = document.createElement("td");
-
                     cell.textContent = value;
 
                     if (index === 1) {
-
                         cell.className =
-                            transaction.type === "INCOME"
+                            transaction.type.toUpperCase() === "INCOME"
                                 ? "income-text"
                                 : "expense-text";
-
                     }
 
                     row.appendChild(cell);
-
                 });
 
                 const actionCell = document.createElement("td");
-
-                const deleteButton =
-                    document.createElement("button");
+                const deleteButton = document.createElement("button");
 
                 deleteButton.textContent = "Delete";
                 deleteButton.className = "delete-button";
@@ -552,13 +397,20 @@
                 actionCell.appendChild(deleteButton);
                 row.appendChild(actionCell);
 
-                transactionList.appendChild(row);
-
+                list.appendChild(row);
             });
 
-        } catch (error) {
+            document.getElementById("totalIncome").textContent =
+                formatMoney(income);
 
-            transactionList.replaceChildren();
+            document.getElementById("totalExpenses").textContent =
+                formatMoney(expenses);
+
+            document.getElementById("balance").textContent =
+                formatMoney(income - expenses);
+
+        } catch (error) {
+            list.innerHTML = "";
 
             const row = document.createElement("tr");
             const cell = document.createElement("td");
@@ -567,203 +419,91 @@
             cell.textContent = error.message;
 
             row.appendChild(cell);
-            transactionList.appendChild(row);
-
+            list.appendChild(row);
         }
     }
 
-    // Refresh dashboard
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    async function refreshDashboard() {
+        const button = form.querySelector("button[type='submit']");
+        button.disabled = true;
+        message.textContent = "Saving transaction...";
 
-        await loadSummary();
-        await loadTransactions();
-
-    }
-
-    // Add transaction
-
-    transactionForm.addEventListener(
-        "submit",
-        async function(event) {
-
-            event.preventDefault();
+        try {
+            const token = await getToken();
 
             const transaction = {
-
                 type: document.getElementById("type").value,
-
-                amount: Number(
-                    document.getElementById("amount").value
-                ),
-
-                category: document.getElementById("category")
-                    .value.trim(),
-
+                amount: Number(document.getElementById("amount").value),
+                category: document.getElementById("category").value.trim(),
                 date: document.getElementById("date").value,
-
-                description: document.getElementById("description")
-                    .value.trim()
-
+                description: document.getElementById("description").value.trim()
             };
 
-            if (
-                !transaction.type ||
-                transaction.amount <= 0 ||
-                !transaction.category ||
-                !transaction.date
-            ) {
+            const response = await fetch(transactionAPI, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": token
+                },
+                body: JSON.stringify(transaction)
+            });
 
-                showMessage(
-                    "Please enter valid transaction details."
-                );
-
-                return;
+            if (!response.ok) {
+                throw new Error("Unable to save transaction.");
             }
 
-            try {
+            message.textContent = "Transaction added successfully!";
+            message.style.color = "green";
 
-                const csrfToken = await getCsrfToken();
+            form.reset();
+            setTodayDate();
 
-                const response = await fetch("/api/transactions", {
+            await loadTransactions();
 
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-XSRF-TOKEN": csrfToken
-                    },
-
-                    credentials: "same-origin",
-
-                    body: JSON.stringify(transaction)
-
-                });
-
-                if (!response.ok) {
-
-                    const errorText = await response.text();
-
-                    throw new Error(
-                        errorText || "Could not add transaction."
-                    );
-
-                }
-
-                transactionForm.reset();
-
-                setTodayDate();
-
-                showMessage(
-                    "Transaction added successfully!"
-                );
-
-                await refreshDashboard();
-
-            } catch (error) {
-
-                showMessage(error.message);
-
-            }
-
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "red";
+        } finally {
+            button.disabled = false;
         }
-    );
-
-    // Delete transaction
+    });
 
     async function deleteTransaction(id) {
-
-        if (
-            !confirm(
-                "Are you sure you want to delete this transaction?"
-            )
-        ) {
+        if (!confirm("Are you sure you want to delete this transaction?")) {
             return;
         }
 
         try {
+            const token = await getToken();
 
-            const csrfToken = await getCsrfToken();
-
-            const response = await fetch(
-                "/api/transactions/" + id,
-                {
-
-                    method: "DELETE",
-
-                    headers: {
-                        "X-XSRF-TOKEN": csrfToken
-                    },
-
-                    credentials: "same-origin"
-
-                }
-            );
-
-            if (!response.ok) {
-
-                throw new Error(
-                    "Could not delete transaction."
-                );
-
-            }
-
-            showMessage(
-                "Transaction deleted successfully!"
-            );
-
-            await refreshDashboard();
-
-        } catch (error) {
-
-            showMessage(error.message);
-
-        }
-
-    }
-
-    // Logout
-
-    async function logout() {
-
-        try {
-
-            const csrfToken = await getCsrfToken();
-
-            const response = await fetch("/logout", {
-
-                method: "POST",
-
+            const response = await fetch(`${transactionAPI}/${id}`, {
+                method: "DELETE",
+                credentials: "same-origin",
                 headers: {
-                    "X-XSRF-TOKEN": csrfToken
-                },
-
-                credentials: "same-origin"
-
+                    "X-CSRF-TOKEN": token
+                }
             });
 
-            if (response.ok || response.redirected) {
-
-                window.location.href = "/";
-
-            } else {
-
-                showMessage("Logout failed. Please try again.");
-
+            if (!response.ok) {
+                throw new Error("Unable to delete transaction.");
             }
 
+            message.textContent = "Transaction deleted successfully!";
+            message.style.color = "green";
+
+            await loadTransactions();
+
         } catch (error) {
-
-            showMessage(error.message);
-
+            message.textContent = error.message;
+            message.style.color = "red";
         }
-
     }
 
-    // Load dashboard information when page opens
-
-    refreshDashboard();
-
+    setTodayDate();
+    loadTransactions();
 </script>
 
 </body>
