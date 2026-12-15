@@ -236,15 +236,12 @@ async function loginUser() {
     message.textContent = "Logging in...";
 
     try {
-        const token = await getCsrfToken();
-
-        const response = await fetch(`${API}/login`, {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-TOKEN": token
-            },
+		const response = await fetch(`${API}/login`, {
+		method: "POST",
+		credentials: "same-origin",
+		headers: {
+		    "Content-Type": "application/json"
+		},
             body: JSON.stringify({
                 email: document.getElementById("email").value.trim(),
                 password: document.getElementById("password").value
@@ -273,15 +270,10 @@ async function loginUser() {
 
 async function logoutUser() {
     try {
-        const token = await getCsrfToken();
-
-        const response = await fetch(`${API}/logout`, {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-                "X-CSRF-TOKEN": token
-            }
-        });
+		const response = await fetch(`${API}/logout`, {
+		    method: "POST",
+		    credentials: "same-origin"
+		});
 
         if (!response.ok) {
             throw new Error("Logout failed.");
