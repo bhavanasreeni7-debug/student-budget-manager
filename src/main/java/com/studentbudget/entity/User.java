@@ -1,7 +1,9 @@
 package com.studentbudget.entity;
-
+import com.studentbudget.Transaction;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 @Entity
 @Table(name = "users")
@@ -20,6 +22,11 @@ public class User {
     private String password;
 
     private LocalDate registrationDate = LocalDate.now();
+
+    @OneToMany(mappedBy = "user",
+               cascade = CascadeType.ALL,
+               orphanRemoval = true)
+    private List<Transaction> transactions = new ArrayList<>();
 
     public User() {
     }
@@ -58,5 +65,13 @@ public class User {
 
     public LocalDate getRegistrationDate() {
         return registrationDate;
+    }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
+    }
+
+    public void setTransactions(List<Transaction> transactions) {
+        this.transactions = transactions;
     }
 }
