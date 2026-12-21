@@ -1,4 +1,3 @@
-
 package com.studentbudget.repository;
 
 import com.studentbudget.Transaction;
@@ -11,6 +10,5 @@ public interface TransactionRepository
 
     List<Transaction> findByUser_UserId(Long userId);
 
-    Optional<Transaction> findByIdAndUser_UserId(
-            Long id, Long userId);
+    Optional<Transaction> findByIdAndUser_UserId(Long id, Long userId);
 }
