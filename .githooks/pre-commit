@@ -1,0 +1,15 @@
+#!/bin/sh
+
+echo "Running pre-commit quality checks..."
+
+echo "Checking whitespace..."
+git diff --cached --check || exit 1
+
+echo "Checking Java code quality..."
+./mvnw -q org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check -Dcheckstyle.config.location=config/checkstyle/checkstyle.xml || exit 1
+
+echo "Scanning for secrets..."
+"/c/Users/15FA2316TX/AppData/Local/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe/gitleaks.exe" git --staged --no-banner || exit 1
+
+echo "All pre-commit checks passed."
+exit 0
